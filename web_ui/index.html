@@ -1,0 +1,883 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RunTempo · 3D Cadence Archive</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-view="wall">
+  <!-- Ambient dynamic background layer with Division Iris retinal optic reticle -->
+  <div class="bg-void" aria-hidden="true">
+    <div class="bg-glow" id="bgGlow"></div>
+    <div class="bg-grid"></div>
+    <svg class="bg-iris-optics" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+      <g fill="none" stroke="#F4FFFF" stroke-opacity="0.085" stroke-width="1">
+        <circle cx="720" cy="450" r="395" stroke-dasharray="2 10" />
+        <circle cx="720" cy="450" r="372" stroke-opacity="0.055" />
+        <circle cx="720" cy="450" r="560" stroke-dasharray="1 18" stroke-opacity="0.06" />
+        <line x1="720" y1="0" x2="720" y2="110" stroke-opacity="0.07" />
+        <line x1="720" y1="790" x2="720" y2="900" stroke-opacity="0.07" />
+        <line x1="0" y1="450" x2="170" y2="450" stroke-opacity="0.06" />
+        <line x1="1270" y1="450" x2="1440" y2="450" stroke-opacity="0.06" />
+        <line x1="190" y1="780" x2="430" y2="590" stroke="#FF7F00" stroke-opacity="0.14" />
+        <line x1="1250" y1="780" x2="1010" y2="590" stroke="#FF7F00" stroke-opacity="0.14" />
+        <rect x="427" y="587" width="5" height="5" fill="#FF7F00" fill-opacity="0.32" stroke="none" />
+        <rect x="1007" y="587" width="5" height="5" fill="#FF7F00" fill-opacity="0.32" stroke="none" />
+      </g>
+    </svg>
+    <div class="bg-vignette"></div>
+  </div>
+
+  <!-- Top Floating Unboxed Header (Rhine x Division MYSTECH OS) -->
+  <header class="top-bar" id="topBar">
+    <div class="top-left">
+      <button class="brand-title-btn" id="btnHeaderPlaylist" type="button" title="点击切换歌单">
+        <span class="brand-anchor" aria-hidden="true"></span>
+        <span class="brand-title" id="headerPlaylistTitle">我的跑步歌单</span>
+      </button>
+      <div class="brand-sub">SHD // CADENCE ARCHIVE · MYSTECH OS</div>
+    </div>
+    <nav class="top-nav" aria-label="主导航">
+      <button class="nav-link" data-nav="discover" type="button">发现推荐</button>
+      <button class="nav-link" data-nav="select" type="button">歌单 <span class="nav-sym">↗</span></button>
+      <button class="nav-link" data-nav="list" type="button">目录 <span class="nav-sym">/</span></button>
+      <button class="nav-link" id="btnOpenSearch" type="button"><span class="nav-sym">+</span> 搜歌</button>
+      <button class="nav-link" id="btnOpenDsp" type="button">步频引擎</button>
+      <button class="nav-link" data-nav="settings" type="button">设置</button>
+      <button class="nav-account" id="btnAccount" type="button">
+        <span class="acc-dot" id="accDot"></span>
+        <img class="acc-avatar hidden" id="accAvatar" alt="" />
+        <span id="accLabel">网易云登录</span>
+        <span class="acc-vip hidden" id="accVip">VIP</span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- Main View Stage -->
+  <main class="stage-root" id="stageRoot">
+
+    <!-- ================= VIEW 1: 3D Spine Archive Wall ================= -->
+    <section class="view view-wall active" id="viewWall" aria-label="3D 唱片脊档案墙">
+      <div class="wall-scene" id="wallScene">
+        <!-- Back recessed rack -->
+        <div class="spine-rack rack-back" id="rackBack" aria-hidden="true"></div>
+        <!-- Foreground interactive rack -->
+        <div class="spine-rack rack-main" id="rackMain"></div>
+        <!-- Front subtle translucent echo rack -->
+        <div class="spine-rack rack-front" id="rackFront" aria-hidden="true"></div>
+      </div>
+
+      <!-- Empty playlist onboarding card -->
+      <div class="wall-empty glass-panel hidden" id="wallEmpty">
+        <div class="empty-kicker">EMPTY ARCHIVE / 空白歌单</div>
+        <h2 class="empty-title">当前歌单还没有音轨</h2>
+        <p class="empty-desc">
+          你可以直接登录网易云账号加载你的全部云端歌单（自动读取官方“音乐百科”BPM），或者导入本地音频开始实时保调变速播放。
+        </p>
+        <div class="empty-actions">
+          <button class="btn-ivory" id="emptyBtnLogin" type="button">扫码登录网易云</button>
+          <button class="btn-ghost" id="emptyBtnImportFiles" type="button">导入本地音频</button>
+          <button class="btn-ghost" id="emptyBtnImportFolder" type="button">导入文件夹</button>
+          <button class="btn-ghost" id="emptyBtnSearch" type="button">搜索网易云</button>
+        </div>
+      </div>
+
+      <!-- Right Unboxed Floating Track Callout (Rhine x Division behavioural telemetry) -->
+      <aside class="wall-callout" id="wallCallout">
+        <div class="callout-top-row">
+          <div class="callout-head-text">
+            <div class="callout-breadcrumb" id="calloutBreadcrumb">
+              <span class="bc-node" aria-hidden="true"></span>
+              <span>SHD ARCHIVE</span>
+              <span class="bc-sep">/</span>
+              <button class="bc-link" id="calloutPlaylistBtn" type="button">我的跑步歌单 ↗</button>
+            </div>
+            <h1 class="callout-title" id="calloutTitle">—</h1>
+          </div>
+
+          <!-- Diegetic SHD Segmented Cadence Ring (no glow, pure vector) -->
+          <button class="shd-ring-widget" id="btnShdRing" type="button" title="点击打开步频引擎与节拍器">
+            <svg viewBox="0 0 92 92" aria-hidden="true">
+              <circle class="shd-ring-outer" cx="46" cy="46" r="42" />
+              <circle class="shd-ring-dash" cx="46" cy="46" r="33" />
+              <circle class="shd-ring-track" cx="46" cy="46" r="38" />
+              <circle class="shd-ring-arc" id="shdRingArc" cx="46" cy="46" r="38" />
+            </svg>
+            <span class="shd-ring-readout mono">
+              <strong id="shdRingBpm">180</strong>
+              <small>BPM</small>
+            </span>
+          </button>
+        </div>
+
+        <div class="callout-rule">
+          <span class="rule-anchor"></span>
+          <span class="rule-line"></span>
+          <span class="rule-line-dash"></span>
+          <span class="rule-end"></span>
+        </div>
+        <div class="callout-meta">
+          <span id="calloutMetaText">请选择或导入音轨</span>
+          <span class="callout-source" id="calloutSourceTag">LOCAL</span>
+        </div>
+        <div class="callout-telemetry" id="calloutTelemetry">
+          <div class="ct-item">
+            <span class="ct-label">原始 BPM</span>
+            <span class="ct-val mono" id="ctOrigBpm">—</span>
+          </div>
+          <div class="ct-divider"></div>
+          <div class="ct-item">
+            <span class="ct-label">实时倍率</span>
+            <span class="ct-val mono" id="ctRate">1.000×</span>
+          </div>
+          <div class="ct-divider"></div>
+          <div class="ct-item">
+            <span class="ct-label">同步状态</span>
+            <span class="ct-val" id="ctStatus">待同步</span>
+          </div>
+        </div>
+        <div class="callout-actions">
+          <button class="btn-ivory" id="calloutPlayBtn" type="button">▶ 播放音轨</button>
+          <button class="btn-ghost" id="calloutDetailBtn" type="button">查看曲目详情 →</button>
+        </div>
+      </aside>
+
+      <!-- Bottom-left counter -->
+      <div class="wall-counter" id="wallCounter">
+        <div class="counter-kicker">TRACK / SELECT</div>
+        <div class="counter-num mono">
+          <span class="counter-cur" id="counterCur">0</span>
+          <span class="counter-slash">/</span>
+          <span class="counter-total" id="counterTotal">0</span>
+        </div>
+      </div>
+
+      <!-- Bottom-right keycap hint -->
+      <div class="wall-hint">
+        <span class="hint-text">滚轮切歌 · 步频引擎</span>
+        <kbd class="keycap">Tab</kbd>
+      </div>
+    </section>
+
+    <!-- ================= VIEW 2: 3D Diagonal Playlist Selector ================= -->
+    <section class="view view-select" id="viewSelect" aria-label="选择歌单">
+      <div class="select-bg-field" id="selectBgField" aria-hidden="true"></div>
+      <div class="select-scrim" aria-hidden="true"></div>
+
+      <div class="select-header">
+        <div class="select-title-block">
+          <h1 class="select-heading">选择歌单</h1>
+          <div class="brand-sub">SHD // PLAYLIST ARCHIVE · MYSTECH OS</div>
+          <button class="back-link" id="selectBackBtn" type="button">← 返回唱片墙</button>
+        </div>
+        <div class="select-tools">
+          <div class="seg-filter" role="tablist" aria-label="歌单筛选">
+            <button class="seg-btn active" data-pl-filter="all" type="button">全部</button>
+            <button class="seg-btn" data-pl-filter="netease" type="button">网易云</button>
+            <button class="seg-btn" data-pl-filter="local" type="button">本地</button>
+          </div>
+          <button class="btn-ghost btn-sm" id="selectNewPlBtn" type="button">+ 新建歌单</button>
+        </div>
+      </div>
+
+      <div class="select-stage" id="selectStage">
+        <div class="ruler-plane" id="rulerPlane">
+          <div class="ruler-axis"></div>
+          <div class="ruler-items" id="rulerItems"></div>
+        </div>
+      </div>
+
+      <div class="select-footer">
+        <div class="select-hint">滚轮或 ↑ / ↓ 浏览歌单 · Enter 载入</div>
+        <div class="select-footer-actions">
+          <button class="btn-ghost btn-sm hidden" id="selectSaveLocalBtn" type="button">保存到本地</button>
+          <button class="btn-ghost btn-sm hidden" id="selectRenameBtn" type="button">重命名</button>
+          <button class="btn-ghost btn-sm btn-danger-ghost hidden" id="selectDeleteBtn" type="button">删除</button>
+          <button class="btn-ivory" id="selectConfirmBtn" type="button">确认载入 →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= VIEW 3: 3D Draggable CD Jewel Case & Inspector ================= -->
+    <section class="view view-detail" id="viewDetail" aria-label="曲目档案与 3D 唱片盒">
+      <div class="detail-left">
+        <div class="jewel-scene" id="jewelScene">
+          <div class="jewel-case" id="jewelCase">
+            <div class="jc-face jc-front">
+              <div class="jc-rivet tl"></div>
+              <div class="jc-rivet tr"></div>
+              <div class="jc-rivet bl"></div>
+              <div class="jc-rivet br"></div>
+              <div class="jc-window">
+                <div class="jc-disc" id="detailDisc">
+                  <img class="jc-disc-img hidden" id="detailDiscImg" alt="" />
+                  <div class="jc-disc-fallback" id="detailDiscFallback"></div>
+                  <div class="jc-disc-sheen"></div>
+                  <div class="jc-disc-ring"></div>
+                  <div class="jc-spindle"></div>
+                </div>
+              </div>
+              <div class="jc-glare" id="jcGlare"></div>
+            </div>
+            <div class="jc-face jc-back">
+              <div class="jc-back-inner">
+                <div class="jc-back-label">RUN TEMPO ARCHIVE</div>
+                <div class="jc-back-title" id="jcBackTitle">—</div>
+                <div class="jc-back-meta mono" id="jcBackMeta">BPM — · 44.1kHz PITCH COMP</div>
+              </div>
+            </div>
+            <div class="jc-face jc-spine">
+              <span class="jc-spine-text" id="jcSpineText">—</span>
+            </div>
+            <div class="jc-face jc-right"></div>
+            <div class="jc-face jc-top"></div>
+            <div class="jc-face jc-bottom"></div>
+          </div>
+        </div>
+
+        <div class="detail-left-meta">
+          <div class="detail-big-bpm mono" id="detailBigBpm">— <span class="unit">BPM</span></div>
+          <div class="detail-left-sub">CADENCE ARCHIVE</div>
+          <div class="detail-drag-tip">DRAG TO INSPECT · 双击重置视角</div>
+          <button class="back-link" id="detailBackBtn" type="button">← 返回唱片墙</button>
+        </div>
+      </div>
+
+      <aside class="detail-right glass-panel">
+        <div class="panel-tabs" role="tablist">
+          <button class="ptab active" data-dtab="record" type="button">01 TRACK RECORD / 曲目档案</button>
+          <button class="ptab" data-dtab="dsp" type="button">02 CADENCE DSP / 步频引擎</button>
+          <button class="ptab" data-dtab="edit" type="button">03 EDIT / 曲目编辑</button>
+          <span class="ptab-indicator" id="ptabIndicator"></span>
+        </div>
+
+        <!-- Tab 1: Record -->
+        <div class="ptab-body active" id="dtabRecord">
+          <div class="rec-id-row">
+            <span class="mono" id="detailIdLabel">SOURCE · ID</span>
+            <span class="source-pill" id="detailSourcePill">LOCAL</span>
+          </div>
+          <h2 class="rec-title" id="detailTitle">—</h2>
+          <div class="rec-artist" id="detailArtist">—</div>
+
+          <div class="rec-action-grid">
+            <button class="btn-ivory" id="detailPlayBtn" type="button">▶ 播放音轨</button>
+            <button class="btn-ghost" id="detailAddLocalBtn" type="button">+ 加入本地歌单</button>
+            <button class="btn-ghost" id="detailDoubleBpmBtn" type="button">BPM ×2 (倍拍)</button>
+            <button class="btn-ghost" id="detailHalfBpmBtn" type="button">BPM ÷2 (半拍)</button>
+          </div>
+
+          <div class="rec-meta-grid">
+            <div class="meta-cell">
+              <div class="meta-k">ALBUM / 所属专辑</div>
+              <div class="meta-v" id="detailAlbum">—</div>
+            </div>
+            <div class="meta-cell">
+              <div class="meta-k">DURATION / 时长</div>
+              <div class="meta-v mono" id="detailDuration">00:00</div>
+            </div>
+            <div class="meta-cell">
+              <div class="meta-k">ORIGINAL BPM / 原始节拍</div>
+              <div class="meta-v mono" id="detailOrigBpm">—</div>
+            </div>
+          </div>
+
+          <div class="rec-section-title">CADENCE SYNC TELEMETRY / 步频同步遥测</div>
+          <div class="telemetry-grid">
+            <div class="tel-card">
+              <span class="tel-k">目标步频</span>
+              <span class="tel-v mono" id="telTargetBpm">180 BPM</span>
+            </div>
+            <div class="tel-card">
+              <span class="tel-k">智能倍率 / 拍数</span>
+              <span class="tel-v mono" id="telMult">×1</span>
+            </div>
+            <div class="tel-card">
+              <span class="tel-k">实时播放速度</span>
+              <span class="tel-v mono" id="telRate">1.000× (0.0%)</span>
+            </div>
+            <div class="tel-card">
+              <span class="tel-k">音高保持 / 状态</span>
+              <span class="tel-v" id="telPitchStatus">保调开启 · 待同步</span>
+            </div>
+          </div>
+          <div class="rec-footnote" id="detailFootnote">
+            网易云曲目自动读取官方「音乐百科」BPM 并本地缓存；双击左侧 3D 唱片盒可重置旋转角度。
+          </div>
+        </div>
+
+        <!-- Tab 2: DSP -->
+        <div class="ptab-body" id="dtabDsp">
+          <div id="detailDspMount"></div>
+        </div>
+
+        <!-- Tab 3: Edit -->
+        <div class="ptab-body" id="dtabEdit">
+          <div id="detailEditLocalForm">
+            <div class="form-row">
+              <label for="editTitleInput">曲目标题</label>
+              <input class="glass-input" id="editTitleInput" type="text" placeholder="输入曲目标题" />
+            </div>
+            <div class="form-row">
+              <label for="editArtistInput">歌手 / 艺术家</label>
+              <input class="glass-input" id="editArtistInput" type="text" placeholder="输入歌手" />
+            </div>
+            <div class="form-row">
+              <label for="editBpmInput">原始 BPM（40–250）</label>
+              <input class="glass-input mono" id="editBpmInput" type="number" step="0.1" min="40" max="250" placeholder="如 174.5" />
+            </div>
+            <div class="form-actions">
+              <button class="btn-ivory" id="editSaveBtn" type="button">保存修改</button>
+              <button class="btn-ghost btn-danger-ghost" id="editDeleteBtn" type="button">从歌单删除</button>
+            </div>
+          </div>
+          <div class="edit-netease-notice hidden" id="detailEditNeteaseNotice">
+            <div class="empty-kicker">READ-ONLY CLOUD TRACK</div>
+            <p>该曲目来自网易云云端歌单，尚未保存到本地曲库。加入本地歌单后即可自定义标题、歌手与 BPM。</p>
+            <button class="btn-ivory" id="editAddLocalBtn" type="button">+ 加入本地歌单并编辑</button>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- ================= VIEW 4: Glass Track Directory ================= -->
+    <section class="view view-list" id="viewList" aria-label="歌单曲目目录">
+      <aside class="list-sidebar glass-panel">
+        <div class="ls-kicker" id="lsKicker">LOCAL / PLAYLIST RECORD</div>
+        <div class="ls-cover-wrap">
+          <img class="ls-cover hidden" id="lsCoverImg" alt="" />
+          <div class="ls-cover-fallback" id="lsCoverFallback"></div>
+        </div>
+        <div class="ls-id mono" id="lsIdTag">LOCAL ARCHIVE</div>
+        <h2 class="ls-title" id="lsTitle">我的跑步歌单</h2>
+        <div class="ls-meta mono" id="lsMeta">0 TRACKS / 曲目</div>
+
+        <div class="ls-actions" id="lsActionsLocal">
+          <button class="btn-ivory btn-sm" id="lsImportFilesBtn" type="button">+ 导入本地音频</button>
+          <button class="btn-ghost btn-sm" id="lsImportFolderBtn" type="button">导入文件夹</button>
+        </div>
+        <div class="ls-actions hidden" id="lsActionsNetease">
+          <button class="btn-ivory btn-sm" id="lsSaveToLocalBtn" type="button">保存到本地歌单</button>
+          <button class="btn-ghost btn-sm" id="lsRefreshNeBtn" type="button">刷新云端歌单</button>
+        </div>
+
+        <div class="ls-switch-head">快速切换歌单</div>
+        <div class="ls-switch-list" id="lsSwitchList"></div>
+      </aside>
+
+      <div class="list-main glass-panel">
+        <div class="lm-header">
+          <div>
+            <div class="lm-kicker" id="lmKicker">CADENCE ARCHIVE / TRACK INDEX</div>
+            <h1 class="lm-title" id="lmTitle">我的跑步歌单</h1>
+          </div>
+          <div class="lm-count-box">
+            <div class="lm-count mono" id="lmCount">0</div>
+            <div class="lm-count-sub">TRACKS / 曲目</div>
+          </div>
+        </div>
+
+        <div class="lm-controls">
+          <input class="glass-input lm-search" id="listSearchInput" type="search" placeholder="搜索歌名、歌手或专辑…" />
+          <div class="seg-filter seg-sm" id="listStatusFilter">
+            <button class="seg-btn active" data-st="all" type="button">全部</button>
+            <button class="seg-btn" data-st="synced" type="button">已同步</button>
+            <button class="seg-btn" data-st="over_limit" type="button">超限</button>
+            <button class="seg-btn" data-st="analyzing" type="button">读取中</button>
+          </div>
+          <select class="glass-select" id="listSortSelect" aria-label="排序方式">
+            <option value="default">默认排序</option>
+            <option value="bpm_asc">BPM 升序</option>
+            <option value="bpm_desc">BPM 降序</option>
+            <option value="stretch_desc">变速幅度降序</option>
+          </select>
+        </div>
+
+        <div class="lm-table-head">
+          <span class="col-cov">封面</span>
+          <span class="col-title">曲目 / TITLE</span>
+          <span class="col-artist">歌手 / ARTIST</span>
+          <span class="col-bpm">BPM</span>
+          <span class="col-rate">实时倍率</span>
+          <span class="col-status">状态</span>
+          <span class="col-dur">时长</span>
+          <span class="col-act">操作</span>
+        </div>
+        <div class="lm-table-body" id="listTableBody"></div>
+      </div>
+    </section>
+
+    <!-- ================= VIEW 5: NetEase Home Recommendations ================= -->
+    <section class="view view-discover" id="viewDiscover" aria-label="网易云发现推荐">
+      <div class="discover-shell glass-panel">
+        <div class="disc-header">
+          <div class="disc-head-left">
+            <div class="lm-kicker">SHD // NETEASE DISCOVER · 首页推荐与推送歌单</div>
+            <div class="disc-title-row">
+              <h1 class="lm-title">网易云首页推荐</h1>
+              <button class="disc-mode-pill" id="discModePill" type="button">公开首页推荐 · 登录后解锁每日推荐</button>
+            </div>
+          </div>
+          <div class="disc-head-right">
+            <div class="seg-filter seg-sm" id="discCatFilter" role="tablist" aria-label="推荐分类">
+              <button class="seg-btn active" data-cat="全部" type="button">首页推荐</button>
+              <button class="seg-btn" data-cat="运动" type="button">运动跑步</button>
+              <button class="seg-btn" data-cat="电子" type="button">电子</button>
+              <button class="seg-btn" data-cat="欧美" type="button">欧美</button>
+              <button class="seg-btn" data-cat="华语" type="button">华语</button>
+              <button class="seg-btn" data-cat="摇滚" type="button">摇滚</button>
+            </div>
+            <button class="btn-ghost btn-sm" id="btnDiscRefresh" type="button">↻ 刷新</button>
+            <button class="btn-ghost btn-sm" id="btnDiscBack" type="button">← 唱片墙</button>
+          </div>
+        </div>
+
+        <div class="disc-body" id="discBody">
+          <div class="disc-loading hidden" id="discLoading">
+            <span class="pulse-dot"></span>
+            <span>正在从网易云拉取首页推荐歌单与每日推荐曲目…</span>
+          </div>
+
+          <div class="disc-section">
+            <div class="disc-sec-head">
+              <span class="disc-sec-kicker">01 RECOMMENDED PLAYLISTS / 推送歌单</span>
+              <span class="disc-sec-meta mono" id="discPlCount">0 PLAYLISTS</span>
+            </div>
+            <div class="disc-pl-grid" id="discPlGrid"></div>
+          </div>
+
+          <div class="disc-section">
+            <div class="disc-sec-head">
+              <span class="disc-sec-kicker" id="discSongKicker">02 RECOMMENDED TRACKS / 推荐单曲</span>
+              <span class="disc-sec-meta mono" id="discSongCount">0 TRACKS</span>
+            </div>
+            <div class="disc-song-list" id="discSongList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= VIEW 6: Settings & Local Cache Directory ================= -->
+    <section class="view view-settings" id="viewSettings" aria-label="设置与本地缓存管理">
+      <aside class="settings-sidebar glass-panel">
+        <div class="ls-kicker">SHD // STORAGE &amp; CACHE CONTROL</div>
+        <h2 class="ls-title">设置与本地缓存</h2>
+        <div class="set-sub">管理本地音频缓存存放目录、容量上限与文件保留策略</div>
+
+        <div class="cache-stat-card">
+          <div class="cache-stat-top">
+            <span class="cache-stat-label">音频缓存占用</span>
+            <span class="cache-stat-badge mono" id="cacheLimitTag">上限 512 MB</span>
+          </div>
+          <div class="cache-stat-big mono">
+            <span id="cacheUsedText">0.0 MB</span>
+            <small id="cacheFileCountText">0 个文件</small>
+          </div>
+          <div class="cache-gauge-track">
+            <div class="cache-gauge-fill" id="cacheGaugeFill"></div>
+          </div>
+        </div>
+
+        <div class="set-block">
+          <div class="set-block-head">
+            <span>缓存存放位置 / CACHE DIRECTORY</span>
+            <span class="set-tag mono" id="cacheDefaultTag">默认目录</span>
+          </div>
+          <div class="cache-path-box mono" id="cacheDirReadout" title="">—</div>
+          <div class="set-btn-grid">
+            <button class="btn-ivory btn-sm" id="btnCacheChooseDir" type="button">更改存放位置</button>
+            <button class="btn-ghost btn-sm" id="btnCacheOpenDir" type="button">打开文件夹</button>
+            <button class="btn-ghost btn-sm" id="btnCacheResetDir" type="button">恢复默认路径</button>
+          </div>
+        </div>
+
+        <div class="set-block">
+          <div class="set-block-head">
+            <span>容量上限 / MAX CACHE SIZE</span>
+            <span class="mono set-val-accent" id="cacheMaxReadout">512 MB</span>
+          </div>
+          <input class="glass-range" id="cacheMaxSlider" type="range" min="100" max="2048" step="64" value="512" aria-label="缓存容量上限" />
+          <div class="cache-preset-row" id="cacheLimitPresets">
+            <button class="mini-btn" data-mb="128" type="button">128M</button>
+            <button class="mini-btn" data-mb="256" type="button">256M</button>
+            <button class="mini-btn" data-mb="512" type="button">512M</button>
+            <button class="mini-btn" data-mb="1024" type="button">1G</button>
+            <button class="mini-btn" data-mb="0" type="button">不限</button>
+          </div>
+          <label class="set-toggle-row">
+            <div>
+              <div class="set-toggle-title">超限自动清理最旧缓存</div>
+              <div class="set-toggle-desc">写入新测速音频超过上限时自动移除最早文件</div>
+            </div>
+            <input class="glass-switch" id="cacheAutoCleanChk" type="checkbox" checked />
+          </label>
+        </div>
+
+        <div class="set-block set-block-db">
+          <div class="set-block-head">
+            <span>BPM 百科与数据库缓存</span>
+            <span class="mono" id="cacheDbStats">0 条 · 0 KB</span>
+          </div>
+          <div class="set-clean-actions">
+            <button class="btn-ghost btn-sm btn-danger-ghost" id="btnCacheClearAudio" type="button">清空全部音频缓存</button>
+            <button class="btn-ghost btn-sm" id="btnCacheClearBpm" type="button">清空 BPM 缓存</button>
+          </div>
+        </div>
+      </aside>
+
+      <div class="settings-main glass-panel">
+        <div class="lm-header">
+          <div>
+            <div class="lm-kicker">AUDIO CACHE INVENTORY / 本地缓存文件明细</div>
+            <h1 class="lm-title">缓存文件管理（删除或保留）</h1>
+          </div>
+          <div class="lm-count-box">
+            <div class="lm-count mono" id="cacheSelSummary">0 / 0</div>
+            <div class="lm-count-sub" id="cacheSelBytes">SELECTED / 已选 0 KB</div>
+          </div>
+        </div>
+
+        <div class="cache-toolbar">
+          <input class="glass-input lm-search" id="cacheSearchInput" type="search" placeholder="按文件名或格式筛选缓存…" />
+          <div class="cache-tool-group">
+            <button class="btn-ghost btn-sm" id="btnCacheSelectAll" type="button">全选</button>
+            <button class="btn-ghost btn-sm" id="btnCacheInvert" type="button">反选</button>
+            <button class="btn-ghost btn-sm" id="btnCacheClearSel" type="button">取消选择</button>
+          </div>
+          <div class="cache-tool-group">
+            <button class="btn-ghost btn-sm btn-keep-accent" id="btnCacheKeepSel" type="button" disabled>仅保留选中</button>
+            <button class="btn-ghost btn-sm btn-danger-ghost" id="btnCacheDeleteSel" type="button" disabled>删除选中</button>
+            <button class="btn-ghost btn-sm" id="btnCacheRefresh" type="button">↻ 刷新</button>
+          </div>
+        </div>
+
+        <div class="cache-table-head">
+          <span class="c-chk"><input type="checkbox" id="cacheMasterChk" aria-label="全选当前列表" /></span>
+          <span class="c-name">缓存文件名 / FILE</span>
+          <span class="c-ext">格式</span>
+          <span class="c-size">大小</span>
+          <span class="c-time">更新时间</span>
+          <span class="c-act">操作</span>
+        </div>
+        <div class="cache-table-body" id="cacheTableBody"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Subtle status strip above floating dock -->
+  <div class="dock-meta-strip">
+    <div class="dms-left">
+      <span class="dms-dot" id="dmsDot"></span>
+      <span id="dmsSessionLabel">LOCAL ARCHIVE</span>
+    </div>
+    <div class="dms-right mono" id="dmsCadenceLabel">CADENCE LOCK · 180 BPM · 1.000×</div>
+  </div>
+
+  <!-- Persistent Floating Liquid-Glass Bottom Player Dock -->
+  <footer class="player-dock glass-dock" id="playerDock">
+    <div class="dock-left">
+      <div class="dock-cover-wrap" id="dockCoverWrap" title="查看曲目详情">
+        <img class="dock-cover hidden" id="dockCoverImg" alt="" />
+        <div class="dock-cover-fallback" id="dockCoverFallback"></div>
+      </div>
+      <div class="dock-track-info">
+        <div class="dock-now-label">NOW PLAYING / 当前音轨</div>
+        <div class="dock-track-title" id="dockTitle">未播放音轨</div>
+        <div class="dock-track-sub">
+          <span id="dockArtist">从唱片墙或目录选择曲目</span>
+          <span class="dock-bpm-chip mono hidden" id="dockBpmChip">—</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="dock-center">
+      <div class="dock-transport">
+        <span class="dock-time mono" id="dockCurTime">00:00</span>
+        <button class="icon-btn" id="btnPrev" type="button" title="上一首">
+          <svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+        </button>
+        <button class="icon-btn icon-play" id="btnPlayPause" type="button" title="播放 / 暂停 (Space)">
+          <svg id="icoPlay" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          <svg id="icoPause" class="hidden" viewBox="0 0 24 24"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
+        </button>
+        <button class="icon-btn" id="btnNext" type="button" title="下一首">
+          <svg viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+        </button>
+        <span class="dock-time mono" id="dockDurTime">00:00</span>
+      </div>
+      <div class="dock-seek" id="dockSeek" role="slider" aria-label="播放进度" tabindex="0">
+        <div class="dock-seek-track">
+          <div class="dock-seek-fill" id="dockSeekFill"></div>
+          <div class="dock-seek-thumb" id="dockSeekThumb"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dock-right">
+      <div class="dock-bpm-stepper" id="dockBpmStepper" title="滚轮微调步频 · 点击数字打开步频引擎">
+        <button class="step-btn" id="btnBpmDec" type="button">−</button>
+        <button class="step-readout mono" id="btnBpmOpenDsp" type="button">
+          <span id="dockTargetBpm">180</span>
+          <small>BPM</small>
+        </button>
+        <button class="step-btn" id="btnBpmInc" type="button">+</button>
+      </div>
+
+      <button class="dock-metro-btn" id="btnMetronome" type="button" title="节拍器开关 (M)">
+        <span class="metro-led" id="dockMetroLed"></span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3L5 21h14L12 3zm0 4.6L15.8 19H8.2L12 7.6zm-.7 3.4l3.5 5.4-1.3.8-3.5-5.4 1.3-.8z"/></svg>
+        <span class="metro-txt">节拍</span>
+      </button>
+
+      <button class="icon-btn mode-btn" id="btnPlayMode" type="button" title="切换播放模式">
+        <span class="mode-tag mono" id="playModeLabel">循环</span>
+      </button>
+
+      <div class="dock-vol">
+        <span class="vol-label">OUTPUT / 输出</span>
+        <div class="vol-row">
+          <input class="glass-range vol-range" id="volSlider" type="range" min="0" max="100" value="85" aria-label="音量" />
+          <span class="vol-pct mono" id="volPct">85%</span>
+        </div>
+      </div>
+
+      <button class="icon-btn dir-btn" id="btnDockDir" type="button" title="曲目目录">
+        <svg viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+      </button>
+    </div>
+  </footer>
+
+  <!-- ================= OVERLAYS & MODALS ================= -->
+
+  <!-- Cadence DSP Popover -->
+  <div class="overlay-backdrop hidden" id="dspPopoverBackdrop">
+    <div class="glass-modal dsp-popover" role="dialog" aria-label="步频引擎设置">
+      <div class="modal-head">
+        <div>
+          <div class="modal-kicker">CADENCE ENGINE / 实时保调变速</div>
+          <h3 class="modal-title">步频引擎设置</h3>
+        </div>
+        <button class="modal-close" data-close="dspPopoverBackdrop" type="button">✕</button>
+      </div>
+      <div id="popoverDspMount"></div>
+    </div>
+  </div>
+
+  <!-- NetEase QR Login Modal -->
+  <div class="overlay-backdrop hidden" id="qrModalBackdrop">
+    <div class="glass-modal qr-modal" role="dialog" aria-label="网易云扫码登录">
+      <div class="modal-head">
+        <div>
+          <div class="modal-kicker">NETEASE SESSION / 官方扫码登录</div>
+          <h3 class="modal-title">登录网易云音乐</h3>
+        </div>
+        <button class="modal-close" id="btnCloseQrModal" type="button">✕</button>
+      </div>
+      <div class="qr-body">
+        <div class="qr-card" id="qrCard">
+          <img id="qrImage" class="hidden" alt="网易云登录二维码" />
+          <div class="qr-loading" id="qrLoading">正在生成二维码…</div>
+        </div>
+        <div class="qr-confirming hidden" id="qrConfirmingInfo">
+          <img id="qrUserAvatar" alt="" />
+          <div id="qrUserName"></div>
+        </div>
+        <p class="qr-status" id="qrStatusText">请打开网易云音乐 App 扫码确认登录</p>
+        <div class="qr-actions">
+          <button class="btn-ghost btn-sm" id="btnRefreshQr" type="button">刷新二维码</button>
+          <button class="btn-ghost btn-sm" id="btnCancelQr" type="button">取消</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NetEase Account Popover -->
+  <div class="overlay-backdrop hidden" id="accountModalBackdrop">
+    <div class="glass-modal account-modal" role="dialog" aria-label="网易云账号信息">
+      <div class="modal-head">
+        <div class="modal-kicker">NETEASE ACCOUNT / 已连接账号</div>
+        <button class="modal-close" data-close="accountModalBackdrop" type="button">✕</button>
+      </div>
+      <div class="account-profile">
+        <img class="ap-avatar" id="apAvatar" alt="" />
+        <div>
+          <div class="ap-name" id="apName">—</div>
+          <div class="ap-sub mono" id="apSub">UID —</div>
+        </div>
+      </div>
+      <div class="account-actions">
+        <button class="btn-ivory btn-sm" id="btnAccountRefresh" type="button">刷新全部云端歌单</button>
+        <button class="btn-ghost btn-sm btn-danger-ghost" id="btnAccountLogout" type="button">退出登录</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- NetEase Search Overlay -->
+  <div class="overlay-backdrop hidden" id="searchModalBackdrop">
+    <div class="glass-modal search-modal" role="dialog" aria-label="网易云搜歌">
+      <div class="modal-head">
+        <div>
+          <div class="modal-kicker">NETEASE SEARCH / 云端检索</div>
+          <h3 class="modal-title">网易云搜歌</h3>
+        </div>
+        <button class="modal-close" data-close="searchModalBackdrop" type="button">✕</button>
+      </div>
+      <div class="search-bar">
+        <input class="glass-input" id="searchInput" type="search" placeholder="输入歌名、歌手或专辑…" />
+        <button class="btn-ivory btn-sm" id="btnDoSearch" type="button">搜索</button>
+        <button class="btn-ghost btn-sm" id="btnLoadHot" type="button">热歌榜</button>
+      </div>
+      <div class="search-status" id="searchStatus">输入关键词搜索网易云曲库，或点击「热歌榜」快速浏览。</div>
+      <div class="search-results" id="searchResults"></div>
+    </div>
+  </div>
+
+  <!-- Lightweight Custom Glass Prompt Modal (Create / Rename Playlist) -->
+  <div class="overlay-backdrop hidden" id="promptModalBackdrop">
+    <div class="glass-modal prompt-modal" role="dialog" aria-label="输入名称">
+      <div class="modal-head">
+        <h3 class="modal-title" id="promptTitle">新建歌单</h3>
+        <button class="modal-close" data-close="promptModalBackdrop" type="button">✕</button>
+      </div>
+      <div class="form-row">
+        <input class="glass-input" id="promptInput" type="text" placeholder="输入歌单名称" />
+      </div>
+      <div class="form-actions">
+        <button class="btn-ghost btn-sm" data-close="promptModalBackdrop" type="button">取消</button>
+        <button class="btn-ivory btn-sm" id="promptConfirmBtn" type="button">确定</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Stack -->
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <!-- Reusable DSP Control Template -->
+  <template id="dspTemplate">
+    <div class="dsp-panel">
+      <div class="dsp-block">
+        <div class="dsp-row-head">
+          <span>目标跑步步频（Target BPM）</span>
+          <span class="dsp-big mono js-dsp-bpm-val">180 BPM</span>
+        </div>
+        <input class="glass-range js-dsp-bpm-slider" type="range" min="120" max="220" step="1" value="180" />
+        <div class="dsp-presets js-dsp-presets"></div>
+        <div class="dsp-preset-add">
+          <input class="glass-input mono js-dsp-preset-input" type="number" min="120" max="220" placeholder="新增预设 (120–220)" />
+          <button class="btn-ghost btn-sm js-dsp-preset-add-btn" type="button">+ 添加</button>
+        </div>
+      </div>
+
+      <div class="dsp-toggles">
+        <label class="dsp-toggle-row">
+          <span>
+            <strong>步频自动锁定（Sync Lock）</strong>
+            <small>切歌或调节步频时自动匹配实时倍率</small>
+          </span>
+          <input type="checkbox" class="glass-switch js-dsp-sync-lock" />
+        </label>
+        <label class="dsp-toggle-row">
+          <span>
+            <strong>实时保调补偿（Pitch Comp）</strong>
+            <small>Qt 6.12 原生保调，变速不变调</small>
+          </span>
+          <input type="checkbox" class="glass-switch js-dsp-pitch-comp" />
+        </label>
+        <label class="dsp-toggle-row">
+          <span>
+            <strong>智能半拍 / 倍拍匹配</strong>
+            <small>如 90 BPM 自动按 ×2 对齐至 180 BPM</small>
+          </span>
+          <input type="checkbox" class="glass-switch js-dsp-smart-octave" />
+        </label>
+        <label class="dsp-toggle-row">
+          <span>
+            <strong>超限钳制（Clamp Over Limit）</strong>
+            <small>超出最大变速幅度时钳制在上限继续同步</small>
+          </span>
+          <input type="checkbox" class="glass-switch js-dsp-clamp" />
+        </label>
+      </div>
+
+      <div class="dsp-block">
+        <div class="dsp-row-head">
+          <span>最大变速幅度上限</span>
+          <span class="mono js-dsp-max-val">±25%</span>
+        </div>
+        <input class="glass-range js-dsp-max-slider" type="range" min="10" max="40" step="1" value="25" />
+      </div>
+
+      <div class="dsp-block">
+        <div class="dsp-row-head">
+          <span>实时手动微调（Nudge）</span>
+          <span class="mono js-dsp-nudge-val">0.0%</span>
+        </div>
+        <div class="dsp-nudge-row">
+          <button class="btn-ghost btn-sm js-dsp-nudge-down" type="button">−5% (X)</button>
+          <button class="btn-ghost btn-sm js-dsp-nudge-reset" type="button">重置 0% (Z)</button>
+          <button class="btn-ghost btn-sm js-dsp-nudge-up" type="button">+5% (C)</button>
+        </div>
+      </div>
+
+      <div class="dsp-block metro-section">
+        <label class="dsp-toggle-row metro-head-row">
+          <span>
+            <strong>节拍器声音（Metronome · M）</strong>
+            <small class="metro-subline">
+              <span class="mono js-metro-bpm-tag">180 BPM</span>
+              <span class="metro-pips js-metro-pips" aria-hidden="true">
+                <i class="metro-pip"></i>
+                <i class="metro-pip"></i>
+                <i class="metro-pip"></i>
+                <i class="metro-pip"></i>
+              </span>
+            </small>
+          </span>
+          <input type="checkbox" class="glass-switch js-metro-enabled" />
+        </label>
+
+        <div class="metro-option-grid">
+          <div class="metro-option-row">
+            <span class="metro-opt-label">音色</span>
+            <div class="seg-filter seg-sm js-metro-sound-group">
+              <button class="seg-btn js-metro-sound" data-sound="woodblock" type="button">木鱼</button>
+              <button class="seg-btn js-metro-sound" data-sound="tick" type="button">滴答</button>
+              <button class="seg-btn js-metro-sound" data-sound="kick" type="button">脚步鼓</button>
+            </div>
+          </div>
+          <div class="metro-option-row">
+            <span class="metro-opt-label">重拍</span>
+            <div class="seg-filter seg-sm js-metro-accent-group">
+              <button class="seg-btn js-metro-accent" data-accent="2" type="button">2/4 步频</button>
+              <button class="seg-btn js-metro-accent" data-accent="4" type="button">4/4 拍</button>
+              <button class="seg-btn js-metro-accent" data-accent="0" type="button">均匀</button>
+            </div>
+          </div>
+        </div>
+
+        <label class="dsp-toggle-row metro-follow-row">
+          <span>
+            <strong>仅播放音乐时发声</strong>
+            <small>关闭后可作为独立跑步步频节拍器使用</small>
+          </span>
+          <input type="checkbox" class="glass-switch js-metro-follow" />
+        </label>
+
+        <div class="metro-vol-block">
+          <div class="dsp-row-head">
+            <span>节拍器音量</span>
+            <span class="mono js-metro-vol-val">70%</span>
+          </div>
+          <input class="glass-range js-metro-vol-slider" type="range" min="0" max="100" step="1" value="70" />
+        </div>
+      </div>
+    </div>
+  </template>
+
+  <script src="qrc:///qtwebchannel/qwebchannel.js"></script>
+  <script src="metronome.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
