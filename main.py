@@ -29,6 +29,7 @@ from PySide6.QtGui import QColor, QPalette  # noqa: E402
 from PySide6.QtWidgets import QApplication  # noqa: E402
 
 from data_manager import DataManager  # noqa: E402
+from runtime_paths import app_data_root  # noqa: E402
 from web_window import WebMainWindow  # noqa: E402
 
 
@@ -53,7 +54,7 @@ def main() -> int:
     app.setApplicationName("RunTempo")
     _apply_dark_palette(app)
 
-    db_path = Path(__file__).resolve().parent / "data" / "runtempo.db"
+    db_path = app_data_root() / "data" / "runtempo.db"
     dm = DataManager(db_path)
     window = WebMainWindow(dm)
     window.show_when_ready()

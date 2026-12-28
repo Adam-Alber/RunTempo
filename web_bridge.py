@@ -26,6 +26,7 @@ from data_manager import (
 from music_sources.base import PlaybackInfo, TrackItem
 from music_sources.plugin_manager import PluginManager
 from music_sources.stream_proxy import LocalStreamProxy
+from runtime_paths import app_data_root
 from workers import AnalysisQueue, OnlineTaskRunner, WikiBpmBatchFetcher
 
 
@@ -85,7 +86,7 @@ class BackendBridge(QObject):
     ) -> None:
         super().__init__(parent)
         self.dm = data_manager
-        base_dir = Path(__file__).resolve().parent
+        base_dir = app_data_root()
         self.pm = plugin_manager or PluginManager(self.dm, base_dir / "plugins")
         self.proxy = stream_proxy or LocalStreamProxy()
         self._parent_widget = parent_widget

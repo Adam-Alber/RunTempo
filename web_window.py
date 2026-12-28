@@ -12,6 +12,7 @@ from PySide6.QtWebEngineWidgets import QWebEngineView
 from PySide6.QtWidgets import QMainWindow
 
 from data_manager import DataManager
+from runtime_paths import resource_dir
 from web_bridge import BackendBridge
 
 BG_HEX = "#080C14"
@@ -74,7 +75,7 @@ class WebMainWindow(QMainWindow):
         self.setCentralWidget(self.view)
 
         self._shown_once = False
-        index_path = Path(__file__).resolve().parent / "web_ui" / "index.html"
+        index_path = resource_dir() / "web_ui" / "index.html"
         self.view.load(QUrl.fromLocalFile(str(index_path)))
 
     def show_when_ready(self, timeout_ms: int = 500) -> None:

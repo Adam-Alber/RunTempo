@@ -8,7 +8,9 @@ from pathlib import Path
 from PySide6.QtGui import QFont, QIcon
 from PySide6.QtWidgets import QWidget
 
-ASSETS = Path(__file__).resolve().parent / "assets"
+from runtime_paths import resource_dir
+
+ASSETS = resource_dir() / "assets"
 
 # ---------------------------------------------------------------------------
 # Division UI Guide 6.1 & 6.2 标准色板
